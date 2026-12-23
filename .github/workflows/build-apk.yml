@@ -5,6 +5,9 @@ on:
     branches: [ "main", "master" ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -13,19 +16,23 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Android Build Tools & Platform
+      - name: Install Android 37.0 SDK & Build Tools
+        shell: bash
         run: |
+          set +o pipefail
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platform-tools" "platforms;android-37" "build-tools;36.0.0" || sdkmanager "platform-tools"
+          sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" || \
+            sdkmanager "platform-tools" "platforms;android-37" "build-tools;36.0.0" || \
+            sdkmanager "platform-tools" "build-tools;36.0.0"
 
       - name: Generate CI debug keystore if missing
         run: |
@@ -47,7 +54,7 @@ jobs:
           gradle-version: "9.3.1"
 
       - name: Build Debug APK
-        run: gradle :app:assembleDebug --no-daemon
+        run: gradle :app:assembleDebug --no-daemon --no-configuration-cache -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8" --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
