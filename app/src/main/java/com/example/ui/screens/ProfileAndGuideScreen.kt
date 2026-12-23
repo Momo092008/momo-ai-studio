@@ -272,20 +272,20 @@ fun ProfileAndGuideScreen(
                     GuideStepCard(
                         number = "1",
                         icon = Icons.Rounded.CloudDone,
-                        title = "Enable Firebase (Free Spark Plan)",
-                        body = "Approve Firebase setup to unlock Google Sign-In, Cloud Firestore (secure per-user 10/day quota), and Firebase AI Logic.",
+                        title = "Firebase AI Logic Connected",
+                        body = "Gemini prompt enhancement, 3-scene storyboard planning, and voice scripts are live via Firebase App Check (no API key needed in the app).",
                     )
                     GuideStepCard(
                         number = "2",
                         icon = Icons.Rounded.Security,
-                        title = "Keep API Keys on a Secure Backend",
-                        body = "Never store video API keys inside the Android app. Route calls through Firebase App Check or a free serverless backend (Cloudflare Workers / Render / Hugging Face Spaces).",
+                        title = "Keep Video API Keys on a Backend",
+                        body = "For full server-side MP4 video rendering, host a free backend (Render / Cloudflare Workers / Hugging Face Spaces) to keep video model API keys safe.",
                     )
                     GuideStepCard(
                         number = "3",
                         icon = Icons.Rounded.RocketLaunch,
-                        title = "Connect a Real Video Model",
-                        body = "Swap PlaceholderAiRepository with your live endpoint calling Veo, Replicate, or Runway. Save returned MP4 URLs per user in Firestore.",
+                        title = "Upgrade Auth & Cloud Sync",
+                        body = "Whenever you want Google Sign-In and cloud-synced 10/day limits across devices, enable Firestore & Auth in Firebase.",
                     )
 
                     OutlinedButton(
@@ -421,28 +421,28 @@ fun DeployGuideBottomSheet(
             }
 
             Text(
-                text = "Because Firebase setup was declined, Momo AI Studio runs in transparent Sample Preview Mode with real on-device voice preview and HD poster export. Here is how to go fully live for free:",
+                text = "Firebase AI Logic is connected! Momo AI Studio uses Gemini live for prompt enhancement, 3-scene storyboards, and voiceover scripts with zero client API keys. Here is how to add full cloud MP4 rendering for free:",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
 
             GuideStepCard(
                 number = "1",
-                icon = Icons.Rounded.Person,
-                title = "Free Auth & Daily Limit",
-                body = "Enable Firebase in AI Studio (Spark free tier). Google Sign-In authenticates users and Firestore stores a daily counter enforcing 10 videos/day with security rules.",
+                icon = Icons.Rounded.CloudDone,
+                title = "Gemini AI Already Live",
+                body = "Your app uses Firebase AI Logic + App Check with automatic failover between Gemini 4 Hydrogen and Gemini 3.5 Flash-Lite.",
             )
             GuideStepCard(
                 number = "2",
                 icon = Icons.Rounded.Security,
-                title = "Free Secure Backend API",
-                body = "Deploy a tiny Node.js or Python backend on Render Free Tier, Railway trial, or Cloudflare Workers. Store your AI video API key (e.g. Replicate, Hugging Face, or Vertex Veo) in server environment secrets—never in Kotlin code.",
+                title = "Free Secure Video Backend",
+                body = "Deploy a tiny Node.js or Python endpoint on Render Free Tier, Railway, or Cloudflare Workers to call a video model (Veo, Replicate, or Hugging Face) using server-only secrets.",
             )
             GuideStepCard(
                 number = "3",
                 icon = Icons.Rounded.RocketLaunch,
-                title = "Plug Into AiRepository",
-                body = "Inside data/AiRepository.kt, replace PlaceholderAiRepository with a real HTTP client calling POST /api/generate-video with the user's ID token and returning the real MP4 URL.",
+                title = "Return Real MP4 URLs",
+                body = "Extend FirebaseAiRepository with a POST call to your backend endpoint so generated MP4 videos stream directly inside the preview player.",
             )
             GuideStepCard(
                 number = "4",

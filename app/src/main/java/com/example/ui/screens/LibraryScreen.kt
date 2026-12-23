@@ -57,6 +57,7 @@ import com.example.data.VideoStyle
 import com.example.ui.components.GradientStudioButton
 import com.example.ui.components.StudioOptionPill
 import com.example.ui.theme.AmberNotice
+import com.example.ui.theme.MintSuccess
 import com.example.ui.theme.SakuraPink
 import com.example.ui.viewmodel.LibraryFilter
 import java.text.SimpleDateFormat
@@ -339,9 +340,9 @@ private fun LibraryProjectCard(
                     }
                 }
                 Text(
-                    text = "Sample • $dateLabel",
+                    text = "${if (project.isSamplePreview) "Sample" else "Gemini AI"} • $dateLabel",
                     style = MaterialTheme.typography.labelSmall,
-                    color = AmberNotice.copy(alpha = 0.9f),
+                    color = (if (project.isSamplePreview) AmberNotice else MintSuccess).copy(alpha = 0.92f),
                 )
             }
 

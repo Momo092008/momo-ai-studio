@@ -9,8 +9,8 @@ import com.example.data.AspectRatioOption
 import com.example.data.DAILY_VIDEO_LIMIT
 import com.example.data.DailyQuota
 import com.example.data.GenerationResult
+import com.example.data.FirebaseAiRepository
 import com.example.data.LocalStudioStore
-import com.example.data.PlaceholderAiRepository
 import com.example.data.UserProfile
 import com.example.data.VideoDuration
 import com.example.data.VideoGenerationRequest
@@ -81,7 +81,7 @@ class StudioViewModel @JvmOverloads constructor(
 ) : AndroidViewModel(application) {
 
     private val store = LocalStudioStore(application)
-    private val aiRepository: AiRepository = PlaceholderAiRepository()
+    private val aiRepository: AiRepository = FirebaseAiRepository()
     private val voicePlayer = VoicePreviewPlayer(application)
 
     private val _uiState = MutableStateFlow(
@@ -230,7 +230,7 @@ class StudioViewModel @JvmOverloads constructor(
                         it.copy(
                             isEnhancingPrompt = false,
                             prompt = enhanced.take(320),
-                            bannerMessage = "Sample enhancement applied. Connect Firebase for live Gemini prompt writing.",
+                            bannerMessage = "Prompt enhanced with Gemini AI!",
                         )
                     }
                 },

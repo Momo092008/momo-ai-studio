@@ -47,6 +47,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.data.configureAppCheck
 import com.example.ui.screens.AuthScreen
 import com.example.ui.screens.CreateStudioScreen
 import com.example.ui.screens.DeployGuideBottomSheet
@@ -61,6 +62,7 @@ import com.example.ui.viewmodel.StudioViewModel
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        configureAppCheck(this, intent)
         enableEdgeToEdge()
         setContent {
             val viewModel: StudioViewModel = viewModel()

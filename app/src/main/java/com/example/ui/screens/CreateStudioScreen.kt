@@ -529,7 +529,7 @@ fun CreateStudioScreen(
                         text = if (state.quota.isExhausted) {
                             "Daily Limit Reached (10/10)"
                         } else {
-                            "Generate ${state.selectedResolution.badge} Preview (${state.quota.remaining} left)"
+                            "Generate with Gemini (${state.quota.remaining} left)"
                         },
                         enabled = !state.quota.isExhausted && !state.isGenerating,
                         onClick = onGenerateClick,
@@ -539,7 +539,7 @@ fun CreateStudioScreen(
                     )
 
                     Text(
-                        text = "Generates a labeled sample storyboard preview. Connect Firebase AI Logic via Deploy Guide for live cloud AI video rendering.",
+                        text = "Powered by Gemini AI Logic: creates your enhanced scenes, camera beats & voiceover script in ${state.selectedResolution.badge}.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(horizontal = 6.dp),

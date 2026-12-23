@@ -25,7 +25,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.CloudDone
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.MovieCreation
 import androidx.compose.material3.Button
@@ -161,12 +161,11 @@ fun FirebasePreviewNoticeCard(
             .testTag("preview_notice_card"),
         shape = RoundedCornerShape(20.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(1.dp, AmberNotice.copy(alpha = 0.35f)),
+        border = BorderStroke(1.dp, MintSuccess.copy(alpha = 0.42f)),
     ) {
         Column(
             modifier = Modifier
                 .background(MomoGradients.noticeCard.let { brush ->
-                    // Subtle warm glow inside dark mode, clean tonal surface in light mode
                     if (MaterialTheme.colorScheme.background.red < 0.5f) brush
                     else Brush.horizontalGradient(
                         listOf(
@@ -183,14 +182,14 @@ fun FirebasePreviewNoticeCard(
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = AmberNotice.copy(alpha = 0.18f),
+                    color = MintSuccess.copy(alpha = 0.18f),
                     modifier = Modifier.size(34.dp),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = Icons.Rounded.CloudOff,
-                            contentDescription = "Preview mode indicator",
-                            tint = AmberNotice,
+                            imageVector = Icons.Rounded.CloudDone,
+                            contentDescription = "Gemini AI connected",
+                            tint = MintSuccess,
                             modifier = Modifier.size(18.dp),
                         )
                     }
@@ -198,13 +197,13 @@ fun FirebasePreviewNoticeCard(
                 Spacer(modifier = Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Sample Preview • Firebase Required for AI",
+                        text = "Gemini AI Connected • Firebase AI Logic",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     if (!compact) {
                         Text(
-                            text = "Real cloud AI video generation requires enabling Firebase. On-device voice preview and HD storyboard export work right now.",
+                            text = "Live prompt enhancement, 3-scene storyboards & voice scripts are powered by Gemini. Pair with a video model backend for MP4 rendering.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )

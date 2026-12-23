@@ -56,6 +56,7 @@ import com.example.data.StoryboardScene
 import com.example.data.VideoProject
 import com.example.ui.theme.AmberNotice
 import com.example.ui.theme.ElectricViolet
+import com.example.ui.theme.MintSuccess
 import com.example.ui.theme.SakuraPink
 import kotlin.math.PI
 import kotlin.math.sin
@@ -198,11 +199,11 @@ fun AnimatedVideoPreviewCanvas(
                         modifier = Modifier
                             .size(7.dp)
                             .clip(CircleShape)
-                            .background(AmberNotice)
+                            .background(if (project.isSamplePreview) AmberNotice else MintSuccess)
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = "SAMPLE PREVIEW",
+                        text = if (project.isSamplePreview) "SAMPLE PREVIEW" else "GEMINI AI",
                         style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                         color = Color.White,
                     )

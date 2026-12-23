@@ -108,8 +108,9 @@ object VideoExporter {
                     textSize = 30f
                     typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
                 }
+                val modeLabel = if (project.isSamplePreview) "PREVIEW" else "GEMINI AI"
                 canvas.drawText(
-                    "MOMO AI STUDIO • ${project.resolution.badge} PREVIEW",
+                    "MOMO AI STUDIO • ${project.resolution.badge} $modeLabel",
                     badgeRect.left + 28f,
                     badgeRect.centerY() + 10f,
                     badgeTextPaint,
@@ -135,7 +136,8 @@ object VideoExporter {
                     project.prompt, 0, project.prompt.length, bodyPaint, maxTextWidth
                 ).setAlignment(Layout.Alignment.ALIGN_NORMAL).setMaxLines(4).build()
 
-                val metaText = "${project.style.label}  •  ${project.resolution.label}  •  ${project.duration.label}  •  Sample Preview (Connect Firebase for AI Video)"
+                val sourceTag = if (project.isSamplePreview) "Sample Preview" else "Gemini AI Storyboard"
+                val metaText = "${project.style.label}  •  ${project.resolution.label}  •  ${project.duration.label}  •  $sourceTag"
                 val metaPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     color = Color.parseColor("#FF9ACA")
                     textSize = 26f
@@ -203,7 +205,7 @@ object VideoExporter {
             runCatching {
                 val json = JSONObject().apply {
                     put("app", "Momo AI Studio")
-                    put("mode", if (project.isSamplePreview) "SAMPLE_PREVIEW" else "LIVE_AI")
+                    put("mode", if (project.isSamplePreview) "SAMPLE_PREVIEW" else "GEMINI_AI_LOGIC")
                     put("title", project.title)
                     put("prompt", project.prompt)
                     put("style", project.style.id)
