@@ -1,0 +1,6 @@
+{
+  "name": "Momo AI Studio",
+  "description": "Mobile-friendly AI video generator studio with pink and purple aesthetic, cartoon and realistic styles, HD options, voice generation, preview, download, Google Sign-In, and a daily limit of 10 videos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Momo AI Studio</string>
+    <string name="tagline">Turn your imagination into dreamy videos</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_library">Library</string>
+    <string name="nav_profile">Studio</string>
+    <string name="preview_mode_title">Preview Mode — Firebase Required for AI</string>
+    <string name="preview_mode_body">Cloud AI video generation requires enabling Firebase AI Logic. You are viewing labeled sample outputs with real on-device voice preview and HD storyboard export.</string>
+    <string name="action_setup_guide">Deploy Guide</string>
+    <string name="action_generate_video">Generate Video</string>
+    <string name="action_enhance_prompt">Enhance Prompt</string>
+    <string name="action_sign_in">Enter Momo Studio</string>
+    <string name="action_sign_out">Sign Out</string>
+    <string name="action_download_hd">Save HD Poster</string>
+    <string name="action_export_project">Export Script JSON</string>
+    <string name="action_share_script">Share Script</string>
+    <string name="action_test_voice">Test Voice</string>
+    <string name="action_stop_voice">Stop Voice</string>
+    <string name="quota_exhausted_title">Daily limit reached (10/10)</string>
+    <string name="quota_exhausted_body">Your 10 daily studio generations reset automatically tomorrow at midnight.</string>
+    <string name="empty_library_title">Your studio reel is empty</string>
+    <string name="empty_library_body">Write a video idea, pick Cartoon or Realistic style, and create your first preview clip.</string>
+    <string name="cd_momo_logo">Momo AI Studio logo</string>
+    <string name="cd_hero_banner">Momo AI Studio creative banner</string>
+    <string name="cd_cartoon_style">Cartoon 3D video style preview</string>
+    <string name="cd_realistic_style">Realistic cinema video style preview</string>
+    <string name="cd_empty_library">Empty studio library illustration</string>
+</resources>
